@@ -1,8 +1,10 @@
 # verified-workflow · 可验证的工作流
 
+English | [简体中文](README.zh-CN.md)
+
 **"Done" is a claim. Evidence is the standard.**
 
-verified-workflow is an open, lightweight workflow for getting reliable work out of AI agents — for anyone directing agents on real work: code, data, operations. It exists to solve one specific, widespread failure: **the agent that reports success for work it never verified**.
+verified-workflow is an open, lightweight workflow for getting reliable work out of AI agents — for anyone directing agents on real work: code, data, operations. It exists to solve one specific, widespread failure: **the agent that reports success for work it never verified (asserting at will)**.
 
 ## The problem
 
@@ -15,7 +17,9 @@ A typical exchange:
 
 No script was run. No output was opened. The claim substituted for the check. When the change happens to be correct, the habit compounds quietly; the day it isn't, the failure surfaces downstream — in production, in data, in someone's trust.
 
-Exit codes, documentation, and the agent's own recollection of "what it did" do not catch this. Only fresh, personally observed evidence does.
+A second failure mode is subtler: the agent treats existing records as the basis for its claims — READMEs, handover documents, earlier reports, its own memory of previous steps. Records can be stale, or wrong to begin with, and a claim built on them inherits their errors.
+
+The sole basis for judging work is therefore the actual output on disk: the final result files themselves. An exit code is not a basis — a command that finishes normally may still produce a wrong result. Documents and memory are not a basis — they are descriptions of the output, not the output. Only fresh observation of the output itself counts. This sets the depth at which an agent must work: verification is done against the artifacts, not against the records about them. These are not the only failure modes; what they share is a claim made without evidence from the output itself.
 
 ## The principle
 
@@ -30,46 +34,48 @@ In practice:
 3. **Claims are labeled.** Every report distinguishes verified facts (with their source), inferences (with their basis), and unverified items (with what is missing).
 4. **Errors block progress.** A failure is read in full and resolved before the next step begins — never stepped over.
 
-## What it guarantees — and what it does not
+These are the general rules; the constraints for specific failure modes are enumerated clause by clause in the strategy layer (Skills).
+
+## Guarantees and limits
 
 | It guarantees | It does not guarantee |
 |---|---|
 | **Process**: work cannot be declared complete without verification taking place and its evidence shown | **Correctness**: evidence can be misread, and a check can itself be wrong |
 
-verified-workflow makes honesty structural; it does not make the agent omniscient. This boundary is stated up front, because a verification tool that oversells itself commits the very failure it exists to prevent.
+verified-workflow enforces the process of verification, not the correctness of its outcome.
 
 ## Design
 
-- **Lightweight.** The discipline lives in plain documents and small scripts. No framework to adopt, no runtime to host.
-- **Pluggable.** Every component stands alone. Take the parts that help; remove them without a trace.
-- **Host-first, host-portable.** Claude Code is the first supported host; the discipline itself is written to be carried to others.
-- **Honest scope.** Every component documents what it guarantees and what it leaves untouched.
+- **Lightweight**: plain documents and small scripts. No framework, no runtime.
+- **Pluggable**: components are independent; each can be adopted or removed individually.
+- **Portable**: Claude Code is supported first; the discipline itself is host-agnostic.
+- **Explicit limits**: every component states what it guarantees and what it does not.
 
-## Where it sits
+## Positioning
 
-Existing approaches cluster at two extremes: **heavy frameworks** that bundle verification into a full engineering stack — powerful, but you adopt the whole stack — and **prompt-only skill packs** that state the discipline and rely entirely on the model's willingness to follow it. verified-workflow occupies the gap between them: as light as a prompt pack, with real enforcement — gates that do not depend on the model's goodwill — delivered as standalone scripts rather than a framework.
+Existing approaches fall into two groups: **heavy frameworks** integrate verification into a full engineering stack — capable, but requiring wholesale adoption; **prompt-only skill packs** provide the discipline as text, with no enforcement, leaving it to the model's goodwill. verified-workflow sits between the two: as light as a skill pack, with enforcement delivered as standalone scripts.
 
-## How it fits together
+## Components
 
-The workflow is built in three layers, added one at a time:
+The workflow consists of three layers:
 
-| Layer | Role | Depends on the model's goodwill? | Status |
+| Layer | Role | Relies on the model's goodwill? | Status |
 |---|---|---|---|
-| **Skills** (strategy) | The discipline above, written as instructions the agent carries into every task | Yes — it works by consent | In development (v0) |
-| **Hooks** (enforcement) | Host-level gates that block a completion claim lacking evidence | No — enforced by the host | In development (v0) |
-| **Review** (orchestration) | An independent reviewer that audits finished work | No — separate context | Planned |
+| **Skills** (strategy) | The discipline, written as instructions loaded into every task | Yes | In development (v0) |
+| **Hooks** (enforcement) | Host-level gates that block completion claims lacking evidence | No | In development (v0) |
+| **Review** (orchestration) | An independent reviewer that audits finished work | No | Planned |
 
-The layers are independent: each is useful on its own, and the whole is stronger than the sum.
+The layers are independent and can be adopted individually.
 
 ## Roadmap
 
-- **v0** — skills + hooks for Claude Code
-- **Next** — independent review (orchestration)
-- **Later** — adapters for additional agent hosts
+- **v0**: skills + hooks for Claude Code
+- **Next**: orchestration (independent review)
+- **Later**: adapters for other agent hosts
 
 ## Status
 
-This project is early and built in the open, one layer at a time — deliberately, so each addition can be understood before it is adopted. The repository currently contains the methodology; components arrive as they are completed and verified.
+The project is in an early stage and is developed and released one layer at a time. The repository currently contains the methodology; components will be released as they are completed.
 
 ## License
 
