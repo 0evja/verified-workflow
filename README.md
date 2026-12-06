@@ -1,4 +1,4 @@
-# verified-workflow · 可验证的工作流
+# verified-workflow
 
 English | [简体中文](README.zh-CN.md)
 
