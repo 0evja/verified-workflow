@@ -61,11 +61,13 @@ The workflow consists of three layers:
 
 | Layer | Role | Relies on the model's goodwill? | Status |
 |---|---|---|---|
-| **Skills** (strategy) | The discipline, written as instructions loaded into every task | Yes | In development (v0) |
+| **Skills** (strategy) | The discipline, written as instructions loaded into every task | Yes | Available (v0) |
 | **Hooks** (enforcement) | Host-level gates that block completion claims lacking evidence | No | In development (v0) |
 | **Review** (orchestration) | An independent reviewer that audits finished work | No | Planned |
 
 The layers are independent and can be adopted individually.
+
+To use the skills layer, copy `skills/verified-workflow/SKILL.md` into your system prompt or rules file, or install it as a Claude Code skill.
 
 ## Roadmap
 
@@ -75,7 +77,7 @@ The layers are independent and can be adopted individually.
 
 ## Status
 
-The project is in an early stage and is developed and released one layer at a time. The repository currently contains the methodology; components will be released as they are completed.
+The project is in an early stage and is developed and released one layer at a time. The repository currently contains the methodology and the skills layer; the remaining components will be released as they are completed.
 
 ## License
 
