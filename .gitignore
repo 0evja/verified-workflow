@@ -1,1 +1,4 @@
 skills/verified-workflow/SKILL.zh-CN.md
+hooks/audit_log.jsonl
+__pycache__/
+.claude/
